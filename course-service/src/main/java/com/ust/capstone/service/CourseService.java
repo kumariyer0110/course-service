@@ -1,4 +1,7 @@
-package com.ust.capstone;
+package com.ust.capstone.service;
+
+
+import com.ust.capstone.model.Course;
 
 import java.util.List;
 
