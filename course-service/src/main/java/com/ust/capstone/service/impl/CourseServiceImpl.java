@@ -68,4 +68,16 @@ public class CourseServiceImpl implements CourseService {
     public Course findByCourseId(Long id) {
         return courseRepository.findById(id).orElseThrow(() -> new CourseNotFoundException(id));
     }
+
+    @Override
+    public long countOpenCourses() {
+        Long count = courseRepository.countOpenCourses();
+        return count == null ? 0L : count;
+    }
+
+    @Override
+    public long calcFreeSeats(String category) {
+        Long total = courseRepository.sumFreeSeatsByCategory(category);
+        return total == null ? 0L : total;
+    }
 }

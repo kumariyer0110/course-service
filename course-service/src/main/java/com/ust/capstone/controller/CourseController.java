@@ -58,4 +58,14 @@ public class CourseController {
     public void deleteCourse(@PathVariable Long id) {
         courseService.deleteCourse(id);
     }
+
+    @GetMapping("/stats/open-count")
+    public long countOpenCourses() {
+        return courseService.countOpenCourses();
+    }
+
+    @GetMapping("/stats/free-seats/{category}")
+    public long calcFreeSeats(@PathVariable String category) {
+        return courseService.calcFreeSeats(category);
+    }
 }

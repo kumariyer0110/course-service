@@ -28,4 +28,8 @@ public interface CourseService {
 
     /** Revenue of a category in whole cents: fee x enrolled, added up over the ACTIVE courses of the category. */
     long calcRevenueCents(String category);
+
+    long countOpenCourses();
+
+    long calcFreeSeats(String category);
 }
