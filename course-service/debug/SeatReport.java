@@ -39,7 +39,8 @@ public class SeatReport {
 
     static long calcFreeSeats(List<String> codes) {
         return codes.stream()
-                .map(code -> findByCode(code).get())
+                .flatMap(code -> findByCode(code).stream())
+                .filter(course -> course.active())
                 .mapToLong(course -> course.seats() - course.enrolled())
                 .sum();
     }
